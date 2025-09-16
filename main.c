@@ -15,9 +15,12 @@ int main(int ac, char **av)
 	ft_list_push_back(&list, ft_strdup("444"));
 	ft_print_list(list);
 	printf("List length: %d\n", ft_list_size(list));
-	printf("Last element: %s\n", (char *)ft_list_last(list)->data);
+	printf("Last element data: %s\n", (char *)ft_list_last(list)->data);
 	el = ft_list_at(list, 1);
 	printf("Second element data: %s\n", (char *)el->data);
+	printf("List in reverse order\n");
+	ft_list_reverse(&list);
+	ft_print_list(list);
 
 	ft_list_clear(list, &free);
 

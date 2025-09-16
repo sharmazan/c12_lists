@@ -102,3 +102,24 @@ t_list *ft_list_at(t_list *begin_list, unsigned int nbr)
 	else
 		return (NULL);
 }
+
+void ft_list_reverse(t_list **begin_list)
+{
+	int i;
+	int list_len;
+	void *temp;
+	t_list *list;
+
+	if (*begin_list == NULL)
+		return;
+	i = 0;
+	list = *begin_list;
+	list_len = ft_list_size(list);
+	while (i < list_len / 2)
+	{
+		temp = ft_list_at(list, i)->data;
+		ft_list_at(list, i)->data = ft_list_at(list, list_len - i - 1)->data;
+		ft_list_at(list, list_len - i - 1)->data = temp;
+		i++;
+	}
+}
