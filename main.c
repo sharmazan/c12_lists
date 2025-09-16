@@ -16,11 +16,14 @@ int main(int ac, char **av)
 	ft_print_list(list);
 	printf("List length: %d\n", ft_list_size(list));
 	printf("Last element: %s\n", (char *)ft_list_last(list)->data);
+	el = ft_list_at(list, 1);
+	printf("Second element data: %s\n", (char *)el->data);
+
 	ft_list_clear(list, &free);
 
 	if (ac == 1)
 		return (0);
 	list = ft_list_push_strs(ac, av);
 	ft_print_list(list);
-	return (0);    
+	return (0);
 }

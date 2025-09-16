@@ -13,24 +13,24 @@ t_list	*ft_create_elem(void *data)
 
 void    ft_list_push_front(t_list **begin_list, void *data)
 {
-    t_list  *el;
+	t_list *el;
 
-    el = ft_create_elem(data);
-    el->next = *begin_list;
-    *begin_list = el;
+	el = ft_create_elem(data);
+	el->next = *begin_list;
+	*begin_list = el;
 }
 
 int ft_list_size(t_list *begin_list)
 {
-    int count;
+	int count;
 
-    count = 0;
-    while (begin_list != NULL)
-    {
-        count++;
-        begin_list = begin_list->next;
-    }
-    return (count);
+	count = 0;
+	while (begin_list != NULL)
+	{
+		count++;
+		begin_list = begin_list->next;
+	}
+	return (count);
 }
 
 t_list	*ft_list_last(t_list *begin_list)
@@ -65,11 +65,11 @@ t_list	*ft_list_push_strs(int size, char **strs)
 
 void	ft_print_list(t_list *head)
 {
-    while (head != NULL)
-    {
-        printf("%s\n", (char *)head->data);
-        head = head->next;
-    }
+	while (head != NULL)
+	{
+		printf("%s\n", (char *)head->data);
+		head = head->next;
+	}
 }
 
 void	ft_list_clear(t_list *begin_list, void (*free_fct)(void *))
@@ -83,4 +83,22 @@ void	ft_list_clear(t_list *begin_list, void (*free_fct)(void *))
 		free(begin_list);
 		begin_list = next;
 	}
+}
+
+t_list *ft_list_at(t_list *begin_list, unsigned int nbr)
+{
+	unsigned int i;
+	t_list *el;
+
+	i = 0;
+	el = begin_list;
+	while (el != NULL && i < nbr)
+	{
+		el = el->next;
+		i++;
+	}
+	if (i == nbr)
+		return (el);
+	else
+		return (NULL);
 }
