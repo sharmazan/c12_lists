@@ -123,3 +123,15 @@ void ft_list_reverse(t_list **begin_list)
 		i++;
 	}
 }
+
+void ft_list_foreach(t_list *begin_list, void (*f)(void *))
+{
+	t_list *el;
+
+	el = begin_list;
+	while (el != NULL)
+	{
+		(*f)(el->data);
+		el = el->next;
+	}
+}

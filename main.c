@@ -21,7 +21,7 @@ int main(int ac, char **av)
 	printf("List in reverse order\n");
 	ft_list_reverse(&list);
 	ft_print_list(list);
-
+	ft_list_foreach(list, &ft_putstr);
 	ft_list_clear(list, &free);
 
 	if (ac == 1)
